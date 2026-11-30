@@ -13,7 +13,7 @@ GreenYuva is a Flutter app that helps students turn sustainability from a good i
   <img alt="Flutter" src="https://img.shields.io/badge/Flutter-Dart-02569B?logo=flutter&logoColor=white">
   <img alt="Firebase" src="https://img.shields.io/badge/Firebase-Backend-FFCA28?logo=firebase&logoColor=222">
   <img alt="Platforms" src="https://img.shields.io/badge/Platforms-Android%20%7C%20Web-2E7D32">
-  <img alt="License" src="https://img.shields.io/badge/License-See%20LICENSE-lightgrey">
+  <img alt="License" src="https://img.shields.io/badge/License-not%20specified-lightgrey">
 </p>
 
 <p align="center">
@@ -310,7 +310,7 @@ Contributions are welcome.
 
 ## 📄 License
 
-See the repository's [LICENSE](LICENSE) file for the applicable terms.
+A license file is not currently present in this repository. Add a license before redistributing or reusing the project.
 
 ---
 
