@@ -173,7 +173,7 @@ flutter pub get
 
 ### 3. Configure Firebase
 
-This repository includes generated Firebase options and Android Firebase configuration. For your own Firebase project, regenerate the options rather than reusing another project's settings:
+Firebase configuration files are excluded from this repository. Configure your own Firebase project locally; do not commit its Android config file or API keys:
 
 ```bash
 dart pub global activate flutterfire_cli
@@ -193,6 +193,8 @@ Do not expose service-account credentials in the app. Firebase client configurat
 The app attempts to load a root `.env` file. No `.env.example` is currently included, so create `.env` yourself and add only the keys for integrations you plan to enable:
 
 ```dotenv
+FIREBASE_WEB_API_KEY=
+FIREBASE_ANDROID_API_KEY=
 GEMINI_API_KEY=
 GOOGLE_MAPS_API_KEY=
 SUPABASE_URL=
