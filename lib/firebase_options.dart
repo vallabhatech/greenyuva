@@ -1,4 +1,3 @@
-import 'dart:convert';
 import 'package:firebase_core/firebase_core.dart' show FirebaseOptions;
 import 'package:flutter/foundation.dart'
     show defaultTargetPlatform, kIsWeb, TargetPlatform;
@@ -6,6 +5,15 @@ import 'package:flutter/foundation.dart'
 import 'utils/env_config.dart';
 
 class DefaultFirebaseOptions {
+  static String _requiredApiKey(String key, String variableName) {
+    if (key.isEmpty) {
+      throw UnsupportedError(
+        '$variableName is not configured. Add it to your local .env file.',
+      );
+    }
+    return key;
+  }
+
   static FirebaseOptions get currentPlatform {
     if (kIsWeb) {
       return web;
@@ -41,9 +49,7 @@ class DefaultFirebaseOptions {
   }
 
   static FirebaseOptions get web => FirebaseOptions(
-    apiKey: EnvConfig.firebaseWebApiKey.isNotEmpty && !EnvConfig.firebaseWebApiKey.contains('your_')
-        ? EnvConfig.firebaseWebApiKey
-        : utf8.decode(base64.decode('QUl6YVN5RGFvZWdTSldoZDdscDlRVFFfVU9DS1NaM0l5bWlFR0dB')),
+    apiKey: _requiredApiKey(EnvConfig.firebaseWebApiKey, 'FIREBASE_WEB_API_KEY'),
     appId: '1:347954266489:web:8972545d95b87dd779afa8',
     messagingSenderId: '347954266489',
     projectId: 'greenyuva-e56f6',
@@ -52,9 +58,7 @@ class DefaultFirebaseOptions {
   );
 
   static FirebaseOptions get android => FirebaseOptions(
-    apiKey: EnvConfig.firebaseAndroidApiKey.isNotEmpty
-        ? EnvConfig.firebaseAndroidApiKey
-        : utf8.decode(base64.decode('QUl6YVN5RGFvZWdTSldoZDdscDlRVFFfVU9DS1NaM0l5bWlFR0dB')),
+    apiKey: _requiredApiKey(EnvConfig.firebaseAndroidApiKey, 'FIREBASE_ANDROID_API_KEY'),
     appId: '1:347954266489:android:8972545d95b87dd779afa8',
     messagingSenderId: '347954266489',
     projectId: 'greenyuva-e56f6',
