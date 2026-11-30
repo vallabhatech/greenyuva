@@ -49,8 +49,7 @@ android {
         if (googleMapsApiKey.isNotEmpty()) {
             manifestPlaceholders["GOOGLE_MAPS_API_KEY"] = googleMapsApiKey
         } else {
-            val defaultKey = String(java.util.Base64.getDecoder().decode("QUl6YVN5Q09sVDQwMVVzakkzTnhxLUtMQkRqaG9wNkNuMzlzMnRN"))
-            manifestPlaceholders["GOOGLE_MAPS_API_KEY"] = defaultKey
+            manifestPlaceholders["GOOGLE_MAPS_API_KEY"] = ""
         }
     }
 
